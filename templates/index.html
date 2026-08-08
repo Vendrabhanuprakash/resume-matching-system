@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Matching System</title>
+</head>
+
+<body>
+
+    <h1>AI Resume Matching System</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Upload Resume</label>
+        <br>
+        <input type="file" name="resume" accept=".pdf" required>
+
+        <br><br>
+
+        <label>Job Description</label>
+        <br>
+
+        <textarea
+            name="job_description"
+            rows="12"
+            cols="70"
+            placeholder="Paste the job description here..."
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+
+    {% if error %}
+
+        <h3>Error</h3>
+        <p>{{ error }}</p>
+
+    {% endif %}
+
+
+    {% if result %}
+
+        <hr>
+
+        <h2>Match Score: {{ result.score }}%</h2>
+
+
+        <h3>Matching Skills</h3>
+
+        <ul>
+            {% for skill in result.matching_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+
+        <h3>Missing Skills</h3>
+
+        <ul>
+            {% for skill in result.missing_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+
+        <h3>Relevant Experience</h3>
+
+        <ul>
+            {% for experience in result.relevant_experience %}
+                <li>{{ experience }}</li>
+            {% endfor %}
+        </ul>
+
+
+        <h3>Explanation</h3>
+
+        <p>{{ result.explanation }}</p>
+
+    {% endif %}
+
+</body>
+</html>

@@ -2,3 +2,5 @@ venv/
 .env
 __pycache__/
 *.pyc
+c20.pdf
+*.pdf
