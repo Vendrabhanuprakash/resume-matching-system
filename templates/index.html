@@ -29,13 +29,12 @@
             </p>
 
             <h1>
-                Find out how well your resume
-                matches a job.
+                AI-Powered Resume Matching
             </h1>
 
             <p class="hero-text">
-                Upload your resume and paste a job description
-                to get an AI-powered compatibility analysis.
+                Upload your resume and paste a job description to instantly
+                compare your qualifications and discover how well you match the role.
             </p>
 
         </section>
@@ -49,7 +48,7 @@
 
 
                 <div class="upload-box" id="uploadBox">
-                
+
                     <input
                         type="file"
                         id="resume"
@@ -57,19 +56,19 @@
                         accept=".pdf,.docx"
                         required
                     >
-                
+
                     <div class="upload-content">
                         <div class="upload-icon">📄</div>
-                
+
                         <h3>Upload Your Resume</h3>
-                
-                        <p>Drop your resume here or choose a file.</p>
-                
-                        <span>PDF & DOCX only. Max 2MB file size.</span>
+
+                        <p>Drop your resume here or choose a file</p>
+
+                        <span>PDF &amp; DOCX only · Max 2MB</span>
                     </div>
-                
+
                     <p id="file-name"></p>
-                
+
                 </div>
 
 
@@ -90,7 +89,7 @@
                 </div>
 
 
-                <button type="submit">
+                <button type="submit" class="btn-primary">
                     Analyze Resume
                 </button>
 
@@ -116,7 +115,7 @@
                 </h3>
 
                 <p>
-                    Upload your resume as a PDF.
+                    Upload your resume as a PDF or DOCX file.
                 </p>
 
             </div>
@@ -131,7 +130,7 @@
                 </h3>
 
                 <p>
-                    Paste the job requirements.
+                    Paste the job requirements and role details.
                 </p>
 
             </div>
@@ -163,6 +162,7 @@
         </p>
 
     </footer>
+
     <script>
 const uploadBox = document.getElementById("uploadBox");
 const resumeInput = document.getElementById("resume");
@@ -175,9 +175,29 @@ uploadBox.addEventListener("click", () => {
 resumeInput.addEventListener("change", () => {
     if (resumeInput.files.length > 0) {
         fileName.textContent = resumeInput.files[0].name;
+        uploadBox.classList.add("dragover");
+    }
+});
+
+uploadBox.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    uploadBox.classList.add("dragover");
+});
+
+uploadBox.addEventListener("dragleave", () => {
+    uploadBox.classList.remove("dragover");
+});
+
+uploadBox.addEventListener("drop", (e) => {
+    e.preventDefault();
+    uploadBox.classList.remove("dragover");
+    if (e.dataTransfer.files.length > 0) {
+        resumeInput.files = e.dataTransfer.files;
+        fileName.textContent = e.dataTransfer.files[0].name;
     }
 });
     </script>
+
 </body>
 
 </html>

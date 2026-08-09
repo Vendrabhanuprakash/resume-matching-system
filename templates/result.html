@@ -41,12 +41,18 @@
 
         <section class="score-card">
 
-            <div class="score">
+            <div class="score-value">
                 {{ result.score }}%
             </div>
 
             <div class="score-label">
-                Overall Match
+                Overall Match Score
+            </div>
+
+            <div class="score-progress">
+                <div class="score-progress-bar"
+                     style="width: {{ result.score }}%;">
+                </div>
             </div>
 
         </section>
@@ -118,19 +124,22 @@
             </p>
 
         </section>
-        <div class="course-section">
-        
+
+
+        <div class="course-cta">
+
             <h3>Improve Your Skills</h3>
-        
+
             <p>
                 Get course recommendations for the skills missing from your resume.
             </p>
-        
+
             <a href="/suggest-courses" class="course-button">
-                📚 Suggest Courses
+                Suggest Courses
             </a>
-        
+
         </div>
+
 
         <div class="result-actions">
 
@@ -140,7 +149,7 @@
             </a>
 
         </div>
-        
+
     </main>
 
 

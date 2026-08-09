@@ -8,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Recommended Courses</title>
+    <title>Recommended Courses | AI Resume Matcher</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -20,22 +20,26 @@
     {% include 'navbar.html' %}
 
 
-    <div class="container">
+    <main class="container">
 
-        <header>
+        <div class="page-header">
 
-            <h1>Recommended Learning</h1>
+            <p class="eyebrow">
+                LEARNING RECOMMENDATIONS
+            </p>
+
+            <h1>Recommended Courses</h1>
 
             <p>
                 Improve the skills missing from your resume
             </p>
 
-        </header>
+        </div>
 
 
         <!-- Skill Gaps -->
 
-        <div class="course-section">
+        <section class="course-section">
 
             <h2>Skill Gaps</h2>
 
@@ -56,14 +60,14 @@
 
             </div>
 
-        </div>
+        </section>
 
 
         <!-- Recommended Courses -->
 
-        <div class="course-section">
+        <section class="course-section">
 
-            <h2>📚 Recommended Courses</h2>
+            <h2>Recommended Courses</h2>
 
             <p class="course-description">
                 Courses selected for your missing skills.
@@ -113,7 +117,7 @@
                                 target="_blank"
                                 class="watch-button"
                             >
-                                ▶ Watch
+                                Watch
                             </a>
 
                         </div>
@@ -124,7 +128,7 @@
 
             {% endfor %}
 
-        </div>
+        </section>
 
 
         <!-- Back button -->
@@ -135,12 +139,21 @@
                 href="/result"
                 class="back-button"
             >
-                ← Back to Results
+                Back to Results
             </a>
 
         </div>
 
-    </div>
+    </main>
+
+
+    <footer>
+
+        <p>
+            AI Resume Matcher · Powered by Gemini AI
+        </p>
+
+    </footer>
 
 </body>
 
