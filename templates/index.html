@@ -1,88 +1,183 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>AI Resume Matching System</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Matcher</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
 </head>
 
 <body>
 
-    <h1>AI Resume Matching System</h1>
-
-    <form method="POST" enctype="multipart/form-data">
-
-        <label>Upload Resume</label>
-        <br>
-        <input type="file" name="resume" accept=".pdf" required>
-
-        <br><br>
-
-        <label>Job Description</label>
-        <br>
-
-        <textarea
-            name="job_description"
-            rows="12"
-            cols="70"
-            placeholder="Paste the job description here..."
-            required
-        ></textarea>
-
-        <br><br>
-
-        <button type="submit">
-            Analyze Resume
-        </button>
-
-    </form>
+{% include 'navbar.html' %}
 
 
-    {% if error %}
+    <main class="container">
 
-        <h3>Error</h3>
-        <p>{{ error }}</p>
+        <section class="hero">
 
-    {% endif %}
+            <p class="eyebrow">
+                AI-POWERED RESUME ANALYSIS
+            </p>
 
+            <h1>
+                Find out how well your resume
+                matches a job.
+            </h1>
 
-    {% if result %}
+            <p class="hero-text">
+                Upload your resume and paste a job description
+                to get an AI-powered compatibility analysis.
+            </p>
 
-        <hr>
-
-        <h2>Match Score: {{ result.score }}%</h2>
-
-
-        <h3>Matching Skills</h3>
-
-        <ul>
-            {% for skill in result.matching_skills %}
-                <li>{{ skill }}</li>
-            {% endfor %}
-        </ul>
+        </section>
 
 
-        <h3>Missing Skills</h3>
+        <section class="card">
 
-        <ul>
-            {% for skill in result.missing_skills %}
-                <li>{{ skill }}</li>
-            {% endfor %}
-        </ul>
+            <form method="POST"
+                  action="{{ url_for('analyze') }}"
+                  enctype="multipart/form-data">
 
 
-        <h3>Relevant Experience</h3>
+                <div class="upload-box" id="uploadBox">
+                
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.docx"
+                        required
+                    >
+                
+                    <div class="upload-content">
+                        <div class="upload-icon">📄</div>
+                
+                        <h3>Upload Your Resume</h3>
+                
+                        <p>Drop your resume here or choose a file.</p>
+                
+                        <span>PDF & DOCX only. Max 2MB file size.</span>
+                    </div>
+                
+                    <p id="file-name"></p>
+                
+                </div>
 
-        <ul>
-            {% for experience in result.relevant_experience %}
-                <li>{{ experience }}</li>
-            {% endfor %}
-        </ul>
+
+                <div class="form-group">
+
+                    <label for="job_description">
+                        Job Description
+                    </label>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        rows="14"
+                        placeholder="Paste the job description here..."
+                        required
+                    ></textarea>
+
+                </div>
 
 
-        <h3>Explanation</h3>
+                <button type="submit">
+                    Analyze Resume
+                </button>
 
-        <p>{{ result.explanation }}</p>
 
-    {% endif %}
+                <p class="form-note">
+                    Your resume is analyzed using Gemini AI.
+                </p>
 
+            </form>
+
+        </section>
+
+
+        <section class="how-it-works"
+                 id="how-it-works">
+
+            <div>
+
+                <span>01</span>
+
+                <h3>
+                    Upload Resume
+                </h3>
+
+                <p>
+                    Upload your resume as a PDF.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <span>02</span>
+
+                <h3>
+                    Add Job Description
+                </h3>
+
+                <p>
+                    Paste the job requirements.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <span>03</span>
+
+                <h3>
+                    Get Analysis
+                </h3>
+
+                <p>
+                    Gemini compares your resume with the role.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            AI Resume Matcher · Powered by Gemini AI
+        </p>
+
+    </footer>
+    <script>
+const uploadBox = document.getElementById("uploadBox");
+const resumeInput = document.getElementById("resume");
+const fileName = document.getElementById("file-name");
+
+uploadBox.addEventListener("click", () => {
+    resumeInput.click();
+});
+
+resumeInput.addEventListener("change", () => {
+    if (resumeInput.files.length > 0) {
+        fileName.textContent = resumeInput.files[0].name;
+    }
+});
+    </script>
 </body>
+
 </html>

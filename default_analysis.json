@@ -1,0 +1,31 @@
+{
+    "score": 85,
+    "matching_skills": [
+        "Python",
+        "Django",
+        "Flask",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "MySQL",
+        "SQLite",
+        "REST APIs",
+        "Git",
+        "GitHub",
+        "OOP",
+        "Data Structures"
+    ],
+    "missing_skills": [
+        "React.js",
+        "Docker",
+        "AWS",
+        "Azure"
+    ],
+    "relevant_experience": [
+        "Python Full Stack internship experience",
+        "Built Django-based e-commerce applications",
+        "Implemented RESTful operations and database management",
+        "Hands-on experience with AI/ML integration in web applications"
+    ],
+    "explanation": "The candidate is a strong match for a junior-level Python Full Stack role. They possess the core technical requirements and relevant project and internship experience."
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis | AI Resume Matcher</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{{ url_for('index') }}" class="logo">
+                AI Resume Matcher
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('index') }}">
+                    Home
+                </a>
+
+                <a href="#results">
+                    Results
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container results-page">
+
+        <div class="results-header">
+
+            <p class="eyebrow">
+                AI ANALYSIS
+            </p>
+
+            <h1>
+                Resume Match Results
+            </h1>
+
+            <p>
+                Your resume has been compared with the job description.
+            </p>
+
+        </div>
+
+
+        <section class="score-card">
+
+            <div class="score">
+                {{ result.score }}%
+            </div>
+
+            <div class="score-label">
+                Overall Match
+            </div>
+
+        </section>
+
+
+        <section class="result-card" id="results">
+
+            <h2>Matching Skills</h2>
+
+            <div class="skills">
+
+                {% for skill in result.matching_skills %}
+
+                    <span class="skill matching">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section class="result-card">
+
+            <h2>Missing Skills</h2>
+
+            <div class="skills">
+
+                {% for skill in result.missing_skills %}
+
+                    <span class="skill missing">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section class="result-card">
+
+            <h2>Relevant Experience</h2>
+
+            <ul class="experience-list">
+
+                {% for experience in result.relevant_experience %}
+
+                    <li>
+                        {{ experience }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+
+        <section class="result-card">
+
+            <h2>AI Explanation</h2>
+
+            <p class="explanation">
+                {{ result.explanation }}
+            </p>
+
+        </section>
+
+
+        <div class="result-actions">
+
+            <a href="{{ url_for('index') }}"
+               class="secondary-button">
+                Analyze Another Resume
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            AI Resume Matcher · Powered by Gemini AI
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -9,10 +9,33 @@ client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 
+def load_default_analysis():
 
+    try:
+
+        with open(
+            "default_analysis.json",
+            "r",
+            encoding="utf-8"
+        ) as file:
+
+            return json.load(file)
+
+    except Exception as e:
+
+        print("Could not load default analysis:", e)
+
+        return {
+            "score": 0,
+            "matching_skills": [],
+            "missing_skills": [],
+            "relevant_experience": [],
+            "explanation": "AI analysis is currently unavailable."
+        }
 def match_resume(resume_text, job_description):
 
-    prompt = f"""
+    try:
+        prompt = f"""
 You are an expert technical recruiter.
 
 Compare the candidate's resume with the job description.
@@ -49,16 +72,26 @@ Use exactly this structure:
 }}
 
 Rules:
+- Do not assume a requirement is optional or preferred unless the job description explicitly says it is optional, preferred, or a plus.
+- Do not change the importance of any job requirement.
+- If a required skill is missing from the resume, include it in missing_skills.
 - score must be an integer from 0 to 100.
 - matching_skills must contain skills found in both the resume and job description.
 - missing_skills must contain important job requirements not clearly present in the resume.
 - relevant_experience must contain short points from the resume relevant to the job.
 - explanation must be short and clear.
 """
+    
+        response = client.models.generate_content(
+            model="gemini-3.1-flash-lite",
+            contents=prompt
+        )
+    
+        return json.loads(response.text)
+    except Exception as e:
 
-    response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
-        contents=prompt
-    )
+        print("Gemini unavailable:", e)
+        print("Using default analysis.")
 
-    return json.loads(response.text)
+        return load_default_analysis()
+    

@@ -1,0 +1,85 @@
+{
+    "React.js": [
+        {
+            "title": "React Course - Beginner's Tutorial for React JavaScript Library",
+            "channel": "freeCodeCamp.org",
+            "url": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+            "thumbnail": "https://i.ytimg.com/vi/bMknfKXIFA8/hqdefault.jpg"
+        },
+        {
+            "title": "React JS Full Course for Beginners",
+            "channel": "Dave Gray",
+            "url": "https://www.youtube.com/watch?v=RVFAyFWO4go",
+            "thumbnail": "https://i.ytimg.com/vi/RVFAyFWO4go/hqdefault.jpg"
+        },
+        {
+            "title": "React JS Crash Course",
+            "channel": "Traversy Media",
+            "url": "https://www.youtube.com/watch?v=w7ejDZ8SWv8",
+            "thumbnail": "https://i.ytimg.com/vi/w7ejDZ8SWv8/hqdefault.jpg"
+        }
+    ],
+
+    "Docker": [
+        {
+            "title": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
+            "channel": "TechWorld with Nana",
+            "url": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+            "thumbnail": "https://i.ytimg.com/vi/3c-iBn73dDE/hqdefault.jpg"
+        },
+        {
+            "title": "Complete Docker Course - From BEGINNER to PRO!",
+            "channel": "DevOps Directive",
+            "url": "https://www.youtube.com/watch?v=RqTEHSBrYFw",
+            "thumbnail": "https://i.ytimg.com/vi/RqTEHSBrYFw/hqdefault.jpg"
+        },
+        {
+            "title": "Docker Tutorial for Beginners - Complete One Shot",
+            "channel": "Apna College",
+            "url": "https://www.youtube.com/watch?v=exmSJpJvIPs",
+            "thumbnail": "https://i.ytimg.com/vi/exmSJpJvIPs/hqdefault.jpg"
+        }
+    ],
+
+    "AWS": [
+        {
+            "title": "AWS Certified Cloud Practitioner - Full Course",
+            "channel": "freeCodeCamp.org",
+            "url": "https://www.youtube.com/watch?v=SOTamWNgDKc",
+            "thumbnail": "https://i.ytimg.com/vi/SOTamWNgDKc/hqdefault.jpg"
+        },
+        {
+        "title": "AWS Tutorial for Beginners",
+        "channel": "Simplilearn",
+        "url": "https://www.youtube.com/watch?v=98ya1LiEU00",
+        "thumbnail": "https://img.youtube.com/vi/98ya1LiEU00/hqdefault.jpg"
+        },
+        {
+            "title": "AWS Full Course for Beginners",
+            "channel": "Edureka",
+            "url": "https://www.youtube.com/watch?v=3hLmDS179YE",
+            "thumbnail": "https://i.ytimg.com/vi/3hLmDS179YE/hqdefault.jpg"
+        }
+    ],
+
+    "Azure": [
+        {
+            "title": "Microsoft Azure Fundamentals - Full Course",
+            "channel": "freeCodeCamp.org",
+            "url": "https://www.youtube.com/watch?v=NKEFWyqJ5XA",
+            "thumbnail": "https://i.ytimg.com/vi/NKEFWyqJ5XA/hqdefault.jpg"
+        },
+        {
+        "title": "Azure Full Course - Learn Microsoft Azure in 8 Hours",
+        "channel": "Edureka",
+        "url": "https://www.youtube.com/watch?v=tDuruX7XSac",
+        "thumbnail": "https://img.youtube.com/vi/tDuruX7XSac/hqdefault.jpg"
+    },
+    {
+        "title": "Microsoft Azure Fundamentals Certification (AZ-900) Full Course",
+        "channel": "Edureka",
+        "url": "https://www.youtube.com/watch?v=wK3U7xSt31M",
+        "thumbnail": "https://img.youtube.com/vi/wK3U7xSt31M/hqdefault.jpg"
+    }
+    ]
+}

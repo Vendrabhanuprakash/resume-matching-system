@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recommended Courses</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+
+    <div class="container">
+
+        <header>
+
+            <h1>Recommended Learning</h1>
+
+            <p>
+                Improve the skills missing from your resume
+            </p>
+
+        </header>
+
+
+        <!-- Skill Gaps -->
+
+        <div class="course-section">
+
+            <h2>Skill Gaps</h2>
+
+            <p>
+                These skills were identified as missing from your resume.
+            </p>
+
+
+            <div class="skills">
+
+                {% for skill in missing_skills %}
+
+                    <span class="skill missing">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Recommended Courses -->
+
+        <div class="course-section">
+
+            <h2>📚 Recommended Courses</h2>
+
+            <p class="course-description">
+                Courses selected for your missing skills.
+            </p>
+
+
+            {% for skill, skill_courses in courses.items() %}
+
+                <div class="skill-course-group">
+
+                    <h3>{{ skill }}</h3>
+
+
+                    {% for course in skill_courses %}
+
+                        <div class="course-card">
+
+                            <a
+                                href="{{ course.url }}"
+                                target="_blank"
+                            >
+
+                                <img
+                                    src="{{ course.thumbnail }}"
+                                    alt="{{ course.title }}"
+                                    class="course-thumbnail"
+                                >
+
+                            </a>
+
+
+                            <div class="course-info">
+
+                                <h4>
+                                    {{ course.title }}
+                                </h4>
+
+                                <p>
+                                    YouTube · {{ course.channel }}
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="{{ course.url }}"
+                                target="_blank"
+                                class="watch-button"
+                            >
+                                ▶ Watch
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Back button -->
+
+        <div class="result-actions">
+
+            <a
+                href="/result"
+                class="back-button"
+            >
+                ← Back to Results
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
