@@ -81,6 +81,8 @@
                     <h3>{{ skill }}</h3>
 
 
+                    {% if skill_courses %}
+
                     {% for course in skill_courses %}
 
                         <div class="course-card">
@@ -123,6 +125,14 @@
                         </div>
 
                     {% endfor %}
+
+                    {% else %}
+
+                    <p class="course-empty">
+                        No courses found for this skill right now.
+                    </p>
+
+                    {% endif %}
 
                 </div>
 
